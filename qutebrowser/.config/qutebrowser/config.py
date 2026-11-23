@@ -94,6 +94,8 @@ config.set("content.cookies.store", True)
 config.set("tabs.position", "left")
 # config.set("content.javascript.enabled", False) # tsh keybind to toggle
 
+c.editor.command = ["xterm", "-e", "nvim", "{file}", "-c", "normal {line}G{column0}l"]
+
 # nnn as filepicker
 c.fileselect.handler = "external"
 filepicker_command = ["xterm", "-e", "nnn", "-CUdp", "{}"]
