@@ -1,0 +1,10 @@
+* {
+    font-family: "FiraCode Nerd Font" !important;
+    font-variant-ligatures: none;
+}
+
+*,
+*::before,
+*::after {
+    border-radius: 0px !important;
+}
