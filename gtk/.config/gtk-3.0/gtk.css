@@ -10,3 +10,9 @@ window.csd,             /* gtk4? */
 window.csd decoration { /* gtk3 */
   box-shadow: none;
 }
+
+* { 
+    font-family: "FiraCode Nerd Font"; 
+    font-variant-ligatures: none;
+    border-radius: 0px;
+}
