@@ -18,6 +18,7 @@ map("n", "<leader>fh", "<cmd>FzfLua help_tags<CR>", { desc = "picker help page" 
 map("n", "<leader>fo", "<cmd>FzfLua oldfiles<CR>", { desc = "picker find oldfiles" })
 map("n", "<leader>fw", "<cmd>FzfLua live_grep<CR>", { desc = "picker live grep" })
 map("n", "<leader>fz", "<cmd>FzfLua current_buffer_fuzzy_find<CR>", { desc = "picker find in current buffer" })
+map("n", "<leader>th", "<cmd>FzfLua colorschemes<CR>", { desc = "picker colorschemes" })
 map("n", "<leader>gc", "<cmd>FzfLua git_commits<CR>", { desc = "picker git commits" })
 map("n", "<leader>gt", "<cmd>FzfLua git_status<CR>", { desc = "picker git status" })
 map("n", "<leader>'", "<cmd>FzfLua marks<CR>", { desc = "picker find marks" })

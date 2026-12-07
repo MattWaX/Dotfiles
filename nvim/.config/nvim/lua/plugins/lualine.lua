@@ -48,11 +48,29 @@ local diff = {
     cond = hide_in_width,
 }
 
+local base16 = {
+    normal = {
+        a = { fg = "Black", bg = "Blue", gui = "bold" }, -- mode:  black on blue
+        b = { fg = "Grey", bg = "Black" }, -- file:  silver on black
+        c = { fg = "Grey", bg = "Black" }, -- lsp:   silver on black
+    },
+    insert = { a = { fg = "Black", bg = "Green", gui = "bold" } }, -- green
+    visual = { a = { fg = "Black", bg = "Magenta", gui = "bold" } }, -- magenta
+    replace = { a = { fg = "Black", bg = "Red", gui = "bold" } }, -- red
+    command = { a = { fg = "Black", bg = "Yellow", gui = "bold" } }, -- yellow
+    terminal = { a = { fg = "Black", bg = "Green", gui = "bold" } },
+    inactive = {
+        a = { fg = "Grey", bg = "Black", gui = "bold" },
+        b = { fg = "Grey", bg = "Black" },
+        c = { fg = "Grey", bg = "Black" },
+    },
+}
+
 require("lualine").setup {
     options = {
         icons_enabled = true,
-        -- theme = auto, -- Set theme based on environment variable
-        theme = "pywal16-nvim",
+        theme = base16, -- Set theme based on environment variable
+        -- theme = "pywal",
         section_separators = { left = "", right = "" },
         component_separators = { left = "", right = "" },
         disabled_filetypes = { "alpha" },

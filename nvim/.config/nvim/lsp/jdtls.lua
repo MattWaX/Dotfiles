@@ -15,8 +15,9 @@ return {
         "--add-opens",
         "java.base/java.lang=ALL-UNNAMED",
         "--module-path",
-        "~/.local/lib/jvm/javafx-sdk-26.0.1/lib/",
-        "--add-modules=javafx.controls",
+        "/home/matt/.local/lib/jvm/javafx-sdk-26.0.1/lib",
+        "--add-modules",
+        "javafx.controls,javafx.base,javafx.graphics",
     },
     init_options = {
         extendedClientCapabilities = {

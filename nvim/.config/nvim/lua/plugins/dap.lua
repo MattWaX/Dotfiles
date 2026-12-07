@@ -69,13 +69,35 @@ dap.adapters.codelldb = {
     command = "codelldb",
 }
 
+local picker = function(dir)
+    return coroutine.create(function(coro)
+        require("fzf-lua").files {
+            prompt = "Path to executable: ",
+            fd_opts = "--hidden --no-ignore --type x",
+            cwd = dir,
+            file_icons = false,
+            actions = {
+                ["default"] = function(selected, opts)
+                    coroutine.resume(coro, selected[1])
+                end,
+                ["esc"] = function()
+                    coroutine.resume(coro, require("dap").ABORT)
+                end,
+                ["ctrl-c"] = function()
+                    coroutine.resume(coro, require("dap").ABORT)
+                end,
+            },
+        }
+    end)
+end
+
 dap.configurations.c = {
     {
         name = "Launch",
         type = "codelldb",
         request = "launch",
         program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+            return picker(vim.fn.getcwd() .. "/")
         end,
         args = {}, -- provide arguments if needed
         cwd = "${workspaceFolder}",

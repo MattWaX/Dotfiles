@@ -1,88 +1,93 @@
-local option = vim.opt
-local opt = vim.o
+local opt = vim.opt
+local o = vim.o
 local g = vim.g
 
+vim.cmd.colorscheme "base16"
+
 -- enable localconfig
-opt.exrc = true
+o.exrc = true
 
 -- Autocompletion
-opt.complete = "o,.,b,u,f"
+o.complete = "o,.,b,u,f"
 -- opt.autocomplete = true
-opt.completeopt = "menu,menuone,noinsert,noinsert,popup,fuzzy,preview"
-opt.wildoptions = "pum,tagfile,fuzzy"
-opt.pumborder = "single"
-opt.pumheight = 10
-opt.pummaxwidth = 60
+o.completeopt = "menu,menuone,noinsert,noinsert,popup,fuzzy,preview"
+o.wildoptions = "pum,tagfile,fuzzy"
+o.pumborder = "single"
+o.pumheight = 10
+o.pummaxwidth = 60
 
 -- Cosmetics
-opt.termguicolors = true
-opt.showmode = false
-opt.cursorline = true
-opt.cursorlineopt = "both"
-opt.cursorcolumn = true
-opt.winborder = "bold"
-option.listchars = { space = "·", tab = "> ", eol = "$" }
+-- o.termguicolors = true
+o.showmode = false
+o.cursorline = true
+o.cursorlineopt = "both"
+o.cursorcolumn = true
+o.winborder = "bold"
+opt.listchars = { space = "·", tab = "> ", eol = "$" }
 
 -- Numbers
-opt.number = true
-opt.numberwidth = 4
-opt.relativenumber = true
-opt.ruler = false
+o.number = true
+o.numberwidth = 4
+o.relativenumber = true
+o.ruler = false
 
 -- Indenting
-opt.expandtab = true
-opt.autoindent = true
-opt.smartindent = true
-opt.breakindent = true
-opt.tabstop = 8
-opt.softtabstop = 4
-opt.shiftwidth = 4
+o.expandtab = true
+o.autoindent = true
+o.smartindent = true
+o.breakindent = true
+o.tabstop = 8
+o.softtabstop = 4
+o.shiftwidth = 4
 
-option.fillchars = { eob = " " }
-opt.ignorecase = true
-opt.smartcase = true
-opt.mouse = "a"
-opt.jumpoptions = "stack,view"
+opt.fillchars = { eob = " " }
+o.ignorecase = true
+o.smartcase = true
+o.mouse = "a"
+o.jumpoptions = "stack,view"
 
-opt.formatoptions = "cjnqrt"
+o.formatoptions = "cjnqrt"
 
 -- Text wrap
-opt.wrap = true
-opt.linebreak = true
+o.wrap = true
+o.linebreak = true
 
 -- Fold
-opt.foldenable = true
-opt.foldlevel = 99
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+o.foldenable = true
+o.foldlevel = 99
+o.foldmethod = "expr"
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 -- Grep
-opt.grepprg = "rg --field-match-separator \" : \" --vimgrep "
-opt.grepformat = "%f : %l : %c : %m"
+o.grepprg = "rg --field-match-separator \" : \" --vimgrep "
+o.grepformat = "%f : %l : %c : %m"
 
 -- Misc
-opt.clipboard = "unnamedplus"
+o.clipboard = "unnamedplus"
 
-opt.spelllang = "it,en_us"
+o.spelllang = "it,en_us"
 
-opt.conceallevel = 2
+o.conceallevel = 2
 
-opt.signcolumn = "yes"
-opt.splitbelow = true
-opt.splitright = true
-opt.timeoutlen = 400
-opt.undofile = true
-opt.swapfile = false
+-- Preview substitutions live, as you type!
+o.inccommand = 'split'
+
+o.signcolumn = "yes"
+o.splitbelow = true
+o.splitright = true
+o.timeoutlen = 400
+o.undofile = true
+o.swapfile = false
 
 -- interval for writing swap file to disk, also used by gitsigns
-opt.updatetime = 250
+o.updatetime = 250
 
 -- -- disable nvim intro
 -- option.shortmess:append "sI"
 
 -- go to previous/next line with h,l,left arrow and right arrow
 -- when cursor reaches end/beginning of line
-option.whichwrap:append "<>[]hl"
+opt.whichwrap:append "<>[]hl"
 
 -- disable some default providers
 g.loaded_node_provider = 0
@@ -102,9 +107,9 @@ vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
         end
         local win_amount = #vim.api.nvim_tabpage_list_wins(0)
         if win_amount <= 1 then
-            opt.winbar = ""
+            o.winbar = ""
         else
-            opt.winbar = "%f %m"
+            o.winbar = "%f %m"
         end
     end,
 })
