@@ -15,6 +15,7 @@ qutebrowser/.config/qutebrowser/autoconfig.yml
 ghostty/.config/ghostty/themes/wal
 river/.config/river/colors
 swaync/.config/swaync/colors.css
+swayosd/.config/swayosd/colors.css
 waybar/.config/waybar/colors.css
 fuzzel/.config/fuzzel/colors
 qutebrowser/.config/qutebrowser/autoconfig.yml
