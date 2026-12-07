@@ -4,27 +4,29 @@
     "position": "top", // Waybar position (top|bottom|left|right)
     "spacing": 0, // Gaps between modules
     "reload_style_on_change": true,
+    "expand-left": true,
+    "no-center": true,
     "modules-left": [
-        "network",
         "mango/workspaces",
         "mango/layout",
-        "mpd"
-
-    ],
-    "modules-center": [
-        "mango/window"
+        "mango/window",
     ],
     "modules-right": [
-        "tray",
         "custom/pacman",
-        "memory",
-        "cpu",
-        "temperature",
-        "backlight",
-        "pulseaudio",
+        // "custom/separator",
+        // "tray",
+        "mpd",
+        "custom/separator",
         "battery",
-        "battery#bat2",
-        "custom/notification",
+        "custom/separator",
+        "memory",
+        "custom/separator",
+        "cpu",
+        "custom/separator",
+        "temperature",
+        "custom/separator",
+        "network",
+        "custom/separator",
         "clock"
     ],
     "mango/layout": {
@@ -46,7 +48,7 @@
     },
     "mango/window": {
         "format": "{title}",
-        "max-length": 34
+        "expand": true,
     },
     "mango/workspaces": {
         "format": "{icon}",
@@ -99,7 +101,12 @@
     },
     "tray": {
         "icon-size": 17,
-        "spacing": 5
+        "spacing": 5,
+        "icons": {
+            "vesktop_status_icon_*": "chat-message-new-symbolic",
+            "Steam": "input-gaming-symbolic",
+            "org.gajim.Gajim": "user-available-symbolic"
+        }
     },
     "clock": {
         "format": "{:%a %d %b %R}",
@@ -127,74 +134,73 @@
         }
     },
     "cpu": {
-        "format": " {usage}%",
+        "format": "CPU: {usage}%",
         "tooltip": true
     },
     "memory": {
-        "format": " {}%",
+        "format": "RAM: {used:0.1f}/{total:0.1f}GiB",
+        "unit": "GiB",
         "tooltip": true
     },
     "temperature": {
         "critical-threshold": 80,
-        "format": "{icon}{temperatureC}°C",
+        "format": "Temp: {temperatureC}°C",
         "format-icons": ["", "", ""]
     },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{icon} {percent}%",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
+    // "backlight": {
+    //     // "device": "acpi_video1",
+    //     "format": "{icon} {percent}%",
+    //     "format-icons": ["", "", "", "", "", "", "", "", ""]
+    // },
     "battery": {
         "bat": "BAT0",
         "states": {
             // "good": 95,
         },
-        "format": "{icon} {capacity}%",
-        "format-full": "{icon} {capacity}%",
-        "format-charging": "󰂄{capacity}%",
-        "format-plugged": " {capacity}%",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "battery#bat2": {
-        "bat": "BAT2"
+        "format": "Battery: {capacity}%",
+        "format-full": "Battery: {capacity}%",
+        "format-charging": "Charging: {capacity}%",
+        "format-plugged": "Plugged: {capacity}%",
+        // "format-icons": ["", "", "", "", ""]
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "󰖩 {signalStrength}%",
-        "format-ethernet": "󰈀 {ipaddr}/{cidr}",
+        "format-wifi": "wifi: {ipaddr}/{cidr}",
+        "format-ethernet": "eth: {ipaddr}/{cidr}",
         "tooltip-format": "connected to {essid}\n{ifname} via {gwaddr}\nIP: {ipaddr}/{cidr}",
         "format-linked": "{ifname} 󰌹 ",
-        "format-disconnected": "󰖪 ",
+        "format-disconnected": "OFFLINE",
         "on-click": "nmcli device wifi rescan"
     },
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{icon}{volume}%",
-        "format-bluetooth": "{icon}{volume}%",
-        "format-bluetootj-muted": " ",
-        "format-muted": " ",
-        "format-icons": {
-            "headphone": " ",
-            "default": ["", " ", " "]
-        },
-        "on-click": "foot --app-id=com.popup.app -e wiremix"
-    },
-    "custom/notification": {
-        "tooltip": false,
-        "format": "{icon}",
-        "format-icons": {
-            "notification": "󰂞 ",
-            "none": "󰂜 ",
-            "dnd-notification": "󰂛 ",
-            "dnd-none": "󰪑 "
-        },
-        "return-type": "json",
-        "exec-if": "which swaync-client",
-        "exec": "swaync-client -swb",
-        "on-click": "sleep 0.1 && swaync-client -t -sw",
-        "on-click-right": "sleep 0.1 && swaync-client -d -sw",
-        "escape": true
-    },
+    // "pulseaudio": {
+    //     // "scroll-step": 1, // %, can be a float
+    //     "format": "{icon}{volume}%",
+    //     "format-bluetooth": "{icon}{volume}%",
+    //     "format-bluetootj-muted": " ",
+    //     "format-muted": " ",
+    //     "format-icons": {
+    //         "headphone": " ",
+    //         "default": ["", " ", " "]
+    //     },
+    //     "on-click": "foot --app-id=com.popup.app -e wiremix"
+    // },
+    // "custom/notification": {
+    //     "tooltip": false,
+    //     "format": "{icon}",
+    //     "format-icons": {
+    //         "notification": "󰂞 ",
+    //         "none": "󰂜 ",
+    //         "dnd-notification": "󰂛 ",
+    //         "dnd-none": "󰪑 "
+    //     },
+    //     "return-type": "json",
+    //     "exec-if": "which swaync-client",
+    //     "exec": "swaync-client -swb",
+    //     "on-click": "sleep 0.1 && swaync-client -t -sw",
+    //     "on-click-right": "sleep 0.1 && swaync-client -d -sw",
+    //     "escape": true
+    // },
+    "custom/separator": {
+        "format" : "|"
+    }
 }
