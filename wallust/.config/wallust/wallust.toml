@@ -39,14 +39,17 @@ colors = { template = 'colors', target = '~/.cache/wal/colors' }
 mango = { template = 'colors-mango.conf', target = '~/.config/mango/colors.conf' }
 mango-waybar = { template = 'waybar.css', target = '~/.config/mango/waybar/colors.css' }
 swaync = { template = 'colors.css', target = '~/.config/swaync/colors.css' }
+swayosd = { template = 'colors.css', target = '~/.config/swayosd/colors.css' }
 fuzzel = { template = 'fuzzel.ini', target = '~/.config/fuzzel/colors' }
 foot = { template = "foot.ini", target = "~/.config/foot/colors" }
 json = { template = 'colors.json', target = '~/.cache/wal/colors.json' }
+shell = { template = 'colors.sh', target = '~/.cache/wal/colors.sh' }
 vim = { template = 'colors-wal.vim', target = '~/.cache/wal/colors-wal.vim' }
 
 [hooks]
 mango = """ mmsg dispatch reload_config 2>&1 >/dev/null """
 waybar = """ bash -c "kill -s SIGUSR2 $(pgrep waybar) 2>&1 >/dev/null" """
 swaync = """ swaync-client --reload-css """
+swayosd = """ killall swayosd-server; swayosd-server & """
 qutebrowser = """ qutebrowser :config-source 2>&1 >/dev/null """
-telegram = """ walogram 2>&1 >/dev/null """
+telegram = """ walogram -s 2>&1 >/dev/null """

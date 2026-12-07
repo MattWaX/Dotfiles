@@ -1,0 +1,53 @@
+@import url(./colors.css);
+
+* {
+    border-radius: 0px !important;
+}
+
+window#osd {
+    border: 3px solid var(--color1);
+    background: var(--background);
+}
+
+window#osd #container {
+    margin: 4px;
+}
+
+window#osd image,
+window#osd label {
+    color: var(--color2);
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+    opacity: 0.5;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+    min-height: 6px;
+    background: transparent;
+    border: none;
+}
+
+window#osd trough,
+window#osd segment {
+    min-height: inherit;
+    border: none;
+    background: alpha(var(--color1), 0.5);
+}
+
+window#osd progress,
+window#osd segment.active {
+    min-height: inherit;
+    border: none;
+    background: var(--color1);
+}
+
+window#osd segment {
+    margin-left: 8px;
+}
+
+window#osd segment:first-child {
+    margin-left: 0;
+}
